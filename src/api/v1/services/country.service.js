@@ -22,7 +22,7 @@ export const getCountryInfo = async (countryName) => {
     }
 
     return {
-      name: country['names.common'],
+      name: country['names.common'] || country.names?.common || 'N/A',
       capital: country.capitals?.[0]?.name || 'N/A',
       region: country.region || 'N/A',
       population: country.population || 0,
@@ -30,7 +30,7 @@ export const getCountryInfo = async (countryName) => {
       currencies: Object.values(country.currencies || {}).map(
         (c) => `${c?.name || ''}${c?.symbol ? ` (${c.symbol})` : ''}`
       ),
-      flag: country['flag.url_png'] || '',
+      flag: country['flag.url_png'] || country.flag?.url_png || '',
     };
   } catch (error) {
     if (error.status) throw error;
